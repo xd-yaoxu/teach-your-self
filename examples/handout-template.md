@@ -28,35 +28,7 @@
 
 > 把开口向上的抛物线想象成一座 **U 型山谷**，区间 $[m, n]$ 就是你手里的一个**取景框**。你想找框里的最低点，第一件事就是看“谷底（对称轴）”有没有被框进去：框进去了，谷底就是最低点；没框进去，框里就是一段单向斜坡，最高点和最低点肯定在框的两边！
 
-```tikz
-% caption: 图 1：开口向上时，对称轴在区间内 vs 在区间外的最值位置对比
-\begin{tikzpicture}[scale=0.78,>=Stealth]
-  % Left: axis inside [m, n]
-  \begin{scope}[xshift=0cm]
-    \draw[->] (-0.3,0) -- (4.8,0) node[right] {\small $x$};
-    \draw[dashed,black!55] (2.0,-0.2) -- (2.0,2.8) node[above] {\footnotesize 对称轴 $x_0$};
-    \draw[black!35,thick,domain=0.4:3.6,samples=40] plot (\x,{0.7*(\x-2.0)^2+0.4});
-    \draw[very thick,domain=0.8:2.8,samples=30] plot (\x,{0.7*(\x-2.0)^2+0.4});
-    \draw[dashed,black!45] (0.8,0) node[below] {\footnotesize $m$} -- (0.8,1.408);
-    \draw[dashed,black!45] (2.8,0) node[below] {\footnotesize $n$} -- (2.8,0.848);
-    \fill (2.0,0.4) circle (2.2pt) node[below right] {\footnotesize 最小值};
-    \fill (0.8,1.408) circle (2.2pt) node[above left] {\footnotesize 最大值};
-    \node[font=\sffamily\footnotesize] at (2.2,-0.95) {情况①：$x_0 \in [m,n]$（谷底在框内）};
-  \end{scope}
-  % Right: axis outside [m, n]
-  \begin{scope}[xshift=7.2cm]
-    \draw[->] (-0.3,0) -- (4.8,0) node[right] {\small $x$};
-    \draw[dashed,black!55] (1.0,-0.2) -- (1.0,2.8) node[above] {\footnotesize 对称轴 $x_0$};
-    \draw[black!35,thick,domain=-0.2:3.4,samples=40] plot (\x,{0.45*(\x-1.0)^2+0.35});
-    \draw[very thick,domain=1.9:3.2,samples=25] plot (\x,{0.45*(\x-1.0)^2+0.35});
-    \draw[dashed,black!45] (1.9,0) node[below] {\footnotesize $m$} -- (1.9,0.7145);
-    \draw[dashed,black!45] (3.2,0) node[below] {\footnotesize $n$} -- (3.2,2.528);
-    \fill (1.9,0.7145) circle (2.2pt) node[right] {\footnotesize 最小值};
-    \fill (3.2,2.528) circle (2.2pt) node[left] {\footnotesize 最大值};
-    \node[font=\sffamily\footnotesize] at (2.2,-0.95) {情况②：$x_0 < m$（框内单调递增）};
-  \end{scope}
-\end{tikzpicture}
-```
+![图 1：开口向上时，对称轴在区间内 vs 在区间外的最值位置对比](assets/fig1-fixed-axis.png)
 
 ### 常见易错点与踩分点
 
@@ -89,44 +61,7 @@ A. $2$　　B. $3$　　C. $6$　　D. $11$
 
 > 取景框 $[m, n]$ 固定不动，这次换山谷（对称轴）左右滑动。找谷底（最小值）有 3 种画面：谷底在框左外边、谷底在框里头、谷底在框右外边；找最高点（最大值）只看谁离谷底更远，所以只要以**框的正中间**为分界线分 2 种情况就行！
 
-```tikz
-% caption: 图 2：动轴定区间求最小值（开口向上）的“左、中、右”三类讨论草图
-\begin{tikzpicture}[scale=0.68,>=Stealth]
-  % Case 1: a < m
-  \begin{scope}[xshift=0cm]
-    \draw[->] (-0.2,0) -- (4.2,0);
-    \draw[dashed,black!55] (0.8,-0.15) -- (0.8,2.4) node[above] {\footnotesize $x=a$};
-    \draw[black!35,thick,domain=0.0:3.4,samples=35] plot (\x,{0.38*(\x-0.8)^2+0.35});
-    \draw[very thick,domain=1.8:3.2,samples=20] plot (\x,{0.38*(\x-0.8)^2+0.35});
-    \draw[dashed,black!40] (1.8,0) node[below] {\footnotesize $m$} -- (1.8,0.73);
-    \draw[dashed,black!40] (3.2,0) node[below] {\footnotesize $n$} -- (3.2,2.54);
-    \fill (1.8,0.73) circle (2.3pt);
-    \node[font=\sffamily\footnotesize] at (2.0,-0.95) {① $a<m$：取 $f(m)$};
-  \end{scope}
-  % Case 2: m <= a <= n
-  \begin{scope}[xshift=5.6cm]
-    \draw[->] (-0.2,0) -- (4.2,0);
-    \draw[dashed,black!55] (2.2,-0.15) -- (2.2,2.4) node[above] {\footnotesize $x=a$};
-    \draw[black!35,thick,domain=0.6:3.8,samples=35] plot (\x,{0.65*(\x-2.2)^2+0.35});
-    \draw[very thick,domain=1.2:3.1,samples=25] plot (\x,{0.65*(\x-2.2)^2+0.35});
-    \draw[dashed,black!40] (1.2,0) node[below] {\footnotesize $m$} -- (1.2,1.0);
-    \draw[dashed,black!40] (3.1,0) node[below] {\footnotesize $n$} -- (3.1,0.88);
-    \fill (2.2,0.35) circle (2.3pt);
-    \node[font=\sffamily\footnotesize] at (2.0,-0.95) {② $m\le a\le n$：取 $f(a)$};
-  \end{scope}
-  % Case 3: a > n
-  \begin{scope}[xshift=11.2cm]
-    \draw[->] (-0.2,0) -- (4.2,0);
-    \draw[dashed,black!55] (3.4,-0.15) -- (3.4,2.4) node[above] {\footnotesize $x=a$};
-    \draw[black!35,thick,domain=0.8:4.0,samples=35] plot (\x,{0.38*(\x-3.4)^2+0.35});
-    \draw[very thick,domain=1.0:2.4,samples=20] plot (\x,{0.38*(\x-3.4)^2+0.35});
-    \draw[dashed,black!40] (1.0,0) node[below] {\footnotesize $m$} -- (1.0,2.54);
-    \draw[dashed,black!40] (2.4,0) node[below] {\footnotesize $n$} -- (2.4,0.73);
-    \fill (2.4,0.73) circle (2.3pt);
-    \node[font=\sffamily\footnotesize] at (2.0,-0.95) {③ $a>n$：取 $f(n)$};
-  \end{scope}
-\end{tikzpicture}
-```
+![图 2：动轴定区间求最小值（开口向上）的“左、中、右”三类讨论草图](assets/fig2-moving-axis.png)
 
 ### 常见易错点与踩分点
 

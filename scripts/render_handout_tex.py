@@ -177,6 +177,8 @@ def render_tikz_block(code_lines: list[str], inline_in_question: bool = False) -
                 continue
         body_lines.append(ln)
     code = "\n".join(body_lines).strip()
+    for ch in "①②③④⑤⑥":
+        code = code.replace(ch, r"{\circledfont " + ch + "}")
     if r"\begin{tikzpicture}" not in code:
         code = "\\begin{tikzpicture}[>=Stealth,line cap=round,line join=round]\n" + code + "\n\\end{tikzpicture}"
     cap_tex = (
@@ -193,8 +195,15 @@ def render_image_block(caption: str, raw_path: str, base_dir: Path, inline_in_qu
     img_path = Path(raw_path.strip())
     if not img_path.is_absolute():
         img_path = (base_dir / img_path).resolve()
+    # XeLaTeX \includegraphics does not natively embed .svg; prefer sibling .pdf or .png if available.
+    if img_path.suffix.lower() == ".svg":
+        for alt_ext in (".pdf", ".png"):
+            alt_path = img_path.with_suffix(alt_ext)
+            if alt_path.is_file():
+                img_path = alt_path
+                break
     posix_path = img_path.as_posix()
-    gfx = r"\includegraphics[width=0.72\linewidth,height=7.5cm,keepaspectratio]{" + posix_path + "}"
+    gfx = r"\includegraphics[width=0.88\linewidth,height=7.5cm,keepaspectratio]{" + posix_path + "}"
     cap_tex = (
         r"\par\vspace{.25em}{\sffamily\footnotesize\color{black!65}" + render_inline(caption.strip()) + "}"
         if caption.strip()
@@ -371,7 +380,8 @@ def render_body(markdown: str, kind: str, layout: str, has_map: bool, base_dir: 
                         in_exercise_zone = True
                     elif any(k in title for k in NON_EXERCISE_H3_KEYWORDS):
                         in_exercise_zone = False
-                out.append(r"\Needspace{5\baselineskip}\subsection{" + render_inline(title) + "}")
+                need_lines = 16 if (layout == "loose" and in_exercise_zone) else 5
+                out.append(rf"\Needspace{{{need_lines}\baselineskip}}\subsection{{" + render_inline(title) + "}")
             i += 1
             continue
 
