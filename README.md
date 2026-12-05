@@ -1,6 +1,6 @@
 # Teach Your Self
 
-面向初高中生的全学科自学、备考与复习巩固 AI Skill，兼容 **WorkBuddy**、**Antigravity**、**Codex**、**Claude Code** 等支持标准 `SKILL.md` 规范的 AI Agent。
+面向初高中生的全学科自学、备考与复习巩固 AI Skill，遵循标准 `SKILL.md` 规范，通用兼容各类支持 Skills 的 AI Agent 客户端。
 
 用听得懂的大白话与生活类比讲透考点，配好即时巩固与分层练习、原错题改编错题本、艾宾浩斯遗忘曲线提醒，以及跨平台数理可视化配图，全程**零编程门槛、以鼓励为主**。
 
@@ -33,7 +33,8 @@ teach-your-self/
 │   ├── error-book-and-review.md         # 批改、错题本、原题改编、艾宾浩斯、单题启发与试卷复盘
 │   └── workspace-and-export.md          # 工作区目录、Markdown/PDF 双格式与后台环境兜底
 ├── examples/
-│   ├── handout-template.md              # 高一数学标准 8 题讲义样板（含 TikZ 示意图）
+│   ├── assets/                          # 示例讲义高清配图（Markdown / PDF 通用）
+│   ├── handout-template.md              # 高一数学标准 8 题讲义样板
 │   └── mindmap-config.example.json      # 首页知识点导图 JSON 示例
 └── scripts/
     ├── render_handout_tex.py            # Markdown → 紧凑版/留白版 XeLaTeX（纯标准库）
@@ -42,13 +43,9 @@ teach-your-self/
 
 ## 安装与使用
 
-### WorkBuddy
-- **方式一（文件夹安装）**：将仓库克隆或复制到 `~/.workbuddy/skills/teach-your-self/`（或项目内 `.workbuddy/skills/teach-your-self/`）后重新加载即可。
-- **方式二（界面导入）**：将 `teach-your-self` 文件夹打包为 `.zip`，在 WorkBuddy 技能管理中点击 **Add Skill / Upload Skill** 导入。
-
-### Antigravity / Codex / 其他标准 Agent
-- **Antigravity**：放入工作区 `.agents/skills/teach-your-self/` 或全局 `~/.gemini/config/skills/teach-your-self/`。
-- **Codex**：放入 `~/.codex/skills/teach-your-self/`。
+- **方式一（文件夹安装）**：将本仓库克隆或复制到所用 AI Agent 的 `skills/teach-your-self/` 目录，重新加载后即可自动生效。
+- **方式二（压缩包导入）**：在 [Releases](https://github.com/xd-yaoxu/teach-your-self/releases) 页面下载最新 `.zip` 安装包，直接在客户端的技能管理界面导入（或解压到 `skills/` 目录）。
+- **方式三（交给 Agent 自动安装）**：直接把仓库链接或 Release 压缩包直链发给你的 Agent，让它自动安装到 `skills/teach-your-self/` 并按需配置 PDF 环境。
 
 ### 示例对话
 
